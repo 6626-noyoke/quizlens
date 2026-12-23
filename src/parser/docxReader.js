@@ -189,14 +189,22 @@ export async function readDocxText(fileOrBuffer) {
 }
 
 /**
- * Reads any supported imported file (.docx, .txt, .md, .json) into text + kind.
+ * Reads any supported imported file (.docx, .doc, .pdf, .txt, .md, .json) into text + kind.
  */
 export async function readImportedFile(file) {
   const name = file.name || '未命名题库';
   const ext = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
 
   if (ext === 'doc') {
-    throw new Error('暂不支持旧版二进制 .doc 格式，请先在 Word 或 WPS 中「另存为 .docx」或直接复制题目文字粘贴导入。');
+    const { readDocText } = await import('./docReader.js');
+    const text = await readDocText(file);
+    return { kind: 'text', name: name.replace(/\.doc$/i, ''), text };
+  }
+
+  if (ext === 'pdf') {
+    const { readPdfText } = await import('./pdfReader.js');
+    const text = await readPdfText(file);
+    return { kind: 'text', name: name.replace(/\.pdf$/i, ''), text };
   }
 
   if (ext === 'docx') {
@@ -214,5 +222,5 @@ export async function readImportedFile(file) {
     return { kind: 'text', name: name.replace(/\.(txt|md|markdown)$/i, ''), text };
   }
 
-  throw new Error(`不支持的文件格式 (.${ext || 'unknown'})，请上传 .docx、.txt、.md 或 .json 文件。`);
+  throw new Error(`不支持的文件格式 (.${ext || 'unknown'})，请上传 .doc、.docx、.pdf、.txt、.md 或 .json 文件。`);
 }

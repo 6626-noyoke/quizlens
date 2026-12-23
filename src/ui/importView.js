@@ -39,6 +39,7 @@ export class ImportController {
     this.tailAnswersApplied = 0;
     this.errorMsg = '';
     this.infoMsg = '';
+    this.loadingMsg = '';
   }
 
   render() {
@@ -49,7 +50,7 @@ export class ImportController {
       <header class="page-header">
         <div>
           <h1 class="page-title">导入文字题目</h1>
-          <p class="page-desc">上传 Word (.docx)、纯文本 (.txt/.md) 或直接粘贴题干，自动拆分为可点击的选择题与判断题。所有解析仅在本地浏览器完成，不上传服务器。</p>
+          <p class="page-desc">上传 Word（.doc / .docx）、PDF（.pdf）、纯文本（.txt / .md）或直接粘贴题干，自动拆分为可点击的选择题与判断题。所有解析均在本地浏览器完成，不上传服务器。</p>
         </div>
         <div class="header-actions">
           <button type="button" class="btn btn-sm" data-action="load-sample">加载含答案示例</button>
@@ -66,13 +67,14 @@ export class ImportController {
                 <span class="dropzone-icon">${icons.upload}</span>
                 <div>
                   <div class="dropzone-title">拖拽文件到此处，或点击选择本地文件</div>
-                  <div class="dropzone-sub">支持 Word (.docx)、文本 (.txt / .md) 以及已导出的题库 (.json)</div>
+                  <div class="dropzone-sub">支持旧版 Word (.doc)、新版 Word (.docx)、PDF (.pdf)、文本 (.txt / .md) 及题库 (.json)</div>
                 </div>
               </div>
               <span class="btn btn-sm">选择文件</span>
-              <input type="file" id="file-input" class="sr-only" accept=".docx,.txt,.md,.markdown,.json" />
+              <input type="file" id="file-input" class="sr-only" accept=".doc,.docx,.pdf,.txt,.md,.markdown,.json" />
             </div>
 
+            ${this.loadingMsg ? `<div class="notice-bar" role="status">${escapeHtml(this.loadingMsg)}</div>` : ''}
             ${this.errorMsg ? `<div class="notice-bar is-error" role="alert">${escapeHtml(this.errorMsg)}</div>` : ''}
             ${this.infoMsg ? `<div class="notice-bar is-ok" role="status">${escapeHtml(this.infoMsg)}</div>` : ''}
           </div>
@@ -203,8 +205,11 @@ export class ImportController {
       if (!file) return;
       this.errorMsg = '';
       this.infoMsg = '';
+      this.loadingMsg = `正在本地解析「${file.name}」...`;
+      rerender();
       try {
         const res = await readImportedFile(file);
+        this.loadingMsg = '';
         if (res.kind === 'json') {
           const parsed = JSON.parse(res.text);
           const list = Array.isArray(parsed.questions) ? parsed.questions : Array.isArray(parsed) ? parsed : null;
@@ -224,9 +229,10 @@ export class ImportController {
         if (this.draftQuestions.length > 0) {
           this.infoMsg = `已读取「${file.name}」，识别到 ${this.draftQuestions.length} 道题目${this.tailAnswersApplied ? `（已自动匹配文末 ${this.tailAnswersApplied} 条参考答案）` : ''}。确认无误后点击「保存并开始作答」。`;
         } else {
-          this.errorMsg = `已读取「${file.name}」，但未识别到标准题号与选项结构，请检查下方文本格式。`;
+          this.errorMsg = `已读取「${file.name}」，但未识别到标准题号与选项结构，请检查下方提取出的文本并调整格式。`;
         }
       } catch (err) {
+        this.loadingMsg = '';
         this.errorMsg = err && err.message ? err.message : '读取文件失败，请确认文件未加密且格式正确。';
       }
       rerender();

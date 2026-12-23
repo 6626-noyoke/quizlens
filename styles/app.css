@@ -19,11 +19,12 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--ground);
+  background: linear-gradient(180deg, var(--ground) 0%, var(--ground-deep) 100%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -94,9 +95,10 @@ body {
   gap: 9px;
   color: var(--ink);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: -0.015em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
   justify-self: start;
   cursor: pointer;
   background: none;
@@ -109,10 +111,11 @@ body {
   height: 22px;
   display: grid;
   place-items: center;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .brand-sub {
+  font-family: var(--font);
   font-size: 12px;
   font-weight: 400;
   color: var(--ink-3);
@@ -338,10 +341,11 @@ body {
 
 .page-title {
   margin: 0;
-  font-size: 22px;
-  line-height: 1.28;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
@@ -772,8 +776,8 @@ body {
 
 .q-stem {
   margin: 0 0 16px;
-  font-size: 15.5px;
-  line-height: 1.62;
+  font-size: 16px;
+  line-height: 1.72;
   color: var(--ink);
   white-space: pre-wrap;
 }

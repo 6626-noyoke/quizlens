@@ -1,70 +1,74 @@
 /* ============================================================================
-   QuizLens Design Tokens
-   Combines Apple Liquid Glass (functional chrome layer with real rim refraction)
-   with high-contrast neutral editorial discipline on the content layer.
-   Tokens informed by xenitV1/liquid-glass-skill (MIT License).
+   QuizLens Design Tokens — Ink-Wash Eye-Care (水墨护眼) + Liquid Glass Chrome
+   - Content layer: Warm Xuan-paper neutral surfaces, Song-ink text contrast,
+     1px hairlines, single restrained pine-cyan accent, zero purple-blue glow.
+   - Functional chrome (toolbar, floating dock, popover): Ink-water Liquid Glass
+     with real SVG rim refraction and restrained pointer specular sheen.
    ========================================================================== */
 
 :root {
-  /* --- Neutral architectural palette (Content Layer) ----------------------- */
-  --ground:        #F3F3F5;
-  --surface:       #FFFFFF;
-  --surface-muted: #FAFAFB;
-  --surface-hover: #F5F5F7;
+  /* --- Warm Xuan-Paper Eye-Care Palette (Light / 宣纸护眼) ----------------- */
+  --ground:        #EAE6DC;   /* 熟宣底色 — 低眩光暖米灰，久读护眼 */
+  --ground-deep:   #E2DDD1;   /* 宣纸下沉色阶 */
+  --surface:       #F7F4EC;   /* 素宣纸面 — 题干与选项主纸面 */
+  --surface-muted: #EFECE3;   /* 浅竹纸次级表面 */
+  --surface-hover: #E7E2D6;   /* 轻触纸面反馈 */
 
-  /* --- High-contrast ink levels -------------------------------------------- */
-  --ink:           #111113;
-  --ink-2:         #52525B;
-  --ink-3:         #71717A;
+  /* --- Song-Ink High-Contrast Typography (浓墨 / 淡墨 / 苍墨) -------------- */
+  --ink:           #1E201D;   /* 松烟浓墨 — 清晰柔和，避免纯黑刺眼 */
+  --ink-2:         #52564E;   /* 淡墨 */
+  --ink-3:         #757A71;   /* 远山灰墨 */
 
-  /* --- Crisp 1px hairlines ------------------------------------------------- */
-  --line:          #E4E4E7;
-  --line-strong:   #D4D4D8;
-  --fill:          rgba(17, 17, 19, 0.06);
-  --fill-hover:    rgba(17, 17, 19, 0.10);
+  /* --- 1px Ink Hairlines --------------------------------------------------- */
+  --line:          rgba(30, 32, 29, 0.11);
+  --line-strong:   rgba(30, 32, 29, 0.22);
+  --fill:          rgba(30, 32, 29, 0.055);
+  --fill-hover:    rgba(30, 32, 29, 0.095);
 
-  /* --- Single restrained accent (rationed: one emphasized element per bar) - */
-  --accent:        #0071E3;
-  --accent-hover:  #005BB5;
-  --accent-soft:   rgba(0, 113, 227, 0.09);
-  --accent-border: rgba(0, 113, 227, 0.34);
-  --on-accent:     #FFFFFF;
+  /* --- Single Restrained Traditional Accent: Pine-Ink Teal (松烟青) -------- */
+  --accent:        #2C594E;
+  --accent-hover:  #21463D;
+  --accent-soft:   rgba(44, 89, 78, 0.09);
+  --accent-border: rgba(44, 89, 78, 0.36);
+  --on-accent:     #F7F4EC;
 
-  /* --- Semantic verification colors (only for answer checking) ------------- */
-  --ok:            #1A7F37;
-  --ok-soft:       rgba(26, 127, 55, 0.09);
-  --ok-border:     rgba(26, 127, 55, 0.32);
+  /* --- Traditional Semantic Verification Colors ---------------------------- */
+  --ok:            #2B6644;   /* 竹青 — 答对 */
+  --ok-soft:       rgba(43, 102, 68, 0.09);
+  --ok-border:     rgba(43, 102, 68, 0.32);
 
-  --err:           #CF222E;
-  --err-soft:      rgba(207, 34, 46, 0.08);
-  --err-border:    rgba(207, 34, 46, 0.30);
+  --err:           #A8382B;   /* 朱砂印泥 — 答错 */
+  --err-soft:      rgba(168, 56, 43, 0.08);
+  --err-border:    rgba(168, 56, 43, 0.30);
 
-  --warn:          #9A6700;
-  --warn-soft:     rgba(154, 103, 0, 0.10);
-  --warn-border:   rgba(154, 103, 0, 0.30);
+  --warn:          #94631F;   /* 赭石 — 标记/待查 */
+  --warn-soft:     rgba(148, 99, 31, 0.10);
+  --warn-border:   rgba(148, 99, 31, 0.32);
 
-  /* --- Apple Liquid Glass (Functional Chrome Layer ONLY) ------------------- */
-  --glass:         rgba(252, 252, 254, 0.72);
-  --glass-refract: rgba(252, 252, 254, 0.46);
-  --glass-thick:   rgba(252, 252, 254, 0.94);
-  --glass-blur:    saturate(175%) blur(24px);
-  --glass-rim:     rgba(255, 255, 255, 0.92);
-  --glass-rim-mid: rgba(255, 255, 255, 0.22);
-  --glass-rim-end: rgba(255, 255, 255, 0.62);
-  --glass-edge:    rgba(17, 17, 19, 0.09);
-  --glass-shadow:  0 6px 22px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
-  --glass-sheen:   0.38;
-  --specular:      rgba(255, 255, 255, 0.68);
+  /* --- Ink-Water Liquid Glass (Functional Chrome Layer ONLY) --------------- */
+  --glass:         rgba(246, 243, 235, 0.74);
+  --glass-refract: rgba(246, 243, 235, 0.48);
+  --glass-thick:   rgba(246, 243, 235, 0.95);
+  --glass-blur:    saturate(155%) blur(22px);
+  --glass-rim:     rgba(255, 253, 247, 0.92);
+  --glass-rim-mid: rgba(255, 253, 247, 0.22);
+  --glass-rim-end: rgba(255, 253, 247, 0.58);
+  --glass-edge:    rgba(30, 32, 29, 0.10);
+  --glass-shadow:  0 6px 20px rgba(24, 26, 22, 0.07), 0 1px 2px rgba(24, 26, 22, 0.05);
+  --glass-sheen:   0.36;
+  --specular:      rgba(255, 253, 247, 0.66);
 
   /* --- Geometry ------------------------------------------------------------ */
   --r-dock:        999px;
-  --r-panel:       14px;
-  --r-ctrl:        9px;
-  --r-sm:          6px;
+  --r-panel:       10px;
+  --r-ctrl:        8px;
+  --r-sm:          5px;
 
   /* --- Typography ---------------------------------------------------------- */
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
           'Segoe UI Variable Text', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong',
+                'SimSun', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* --- Restrained physical motion ------------------------------------------ */
@@ -77,97 +81,99 @@
   --max-w:         860px;
 }
 
-/* --- Dark theme: base + elevated charcoal (never pure black) --------------- */
+/* --- Night Inkstone Eye-Care Mode (Dark / 端砚夜墨) ------------------------ */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --ground:        #111113;
-    --surface:       #18181B;
-    --surface-muted: #1E1E22;
-    --surface-hover: #232328;
+    --ground:        #151715;
+    --ground-deep:   #101210;
+    --surface:       #1C1F1C;
+    --surface-muted: #222622;
+    --surface-hover: #282D28;
 
-    --ink:           #F4F4F5;
-    --ink-2:         #A1A1AA;
-    --ink-3:         #71717A;
+    --ink:           #E6E2D6;
+    --ink-2:         #A4A79D;
+    --ink-3:         #7A7F76;
 
-    --line:          rgba(255, 255, 255, 0.10);
-    --line-strong:   rgba(255, 255, 255, 0.18);
-    --fill:          rgba(255, 255, 255, 0.08);
-    --fill-hover:    rgba(255, 255, 255, 0.13);
+    --line:          rgba(230, 226, 214, 0.10);
+    --line-strong:   rgba(230, 226, 214, 0.19);
+    --fill:          rgba(230, 226, 214, 0.07);
+    --fill-hover:    rgba(230, 226, 214, 0.12);
 
-    --accent:        #0A84FF;
-    --accent-hover:  #3399FF;
-    --accent-soft:   rgba(10, 132, 255, 0.16);
-    --accent-border: rgba(10, 132, 255, 0.45);
-    --on-accent:     #FFFFFF;
+    --accent:        #3F7A6A;
+    --accent-hover:  #4D8F7D;
+    --accent-soft:   rgba(63, 122, 106, 0.18);
+    --accent-border: rgba(94, 161, 142, 0.44);
+    --on-accent:     #F7F4EC;
 
-    --ok:            #3FB950;
-    --ok-soft:       rgba(63, 185, 80, 0.14);
-    --ok-border:     rgba(63, 185, 80, 0.38);
+    --ok:            #58A675;
+    --ok-soft:       rgba(88, 166, 117, 0.14);
+    --ok-border:     rgba(88, 166, 117, 0.38);
 
-    --err:           #F85149;
-    --err-soft:      rgba(248, 81, 73, 0.14);
-    --err-border:    rgba(248, 81, 73, 0.38);
+    --err:           #D96B5C;
+    --err-soft:      rgba(217, 107, 92, 0.14);
+    --err-border:    rgba(217, 107, 92, 0.38);
 
-    --warn:          #D29922;
-    --warn-soft:     rgba(210, 153, 34, 0.15);
-    --warn-border:   rgba(210, 153, 34, 0.38);
+    --warn:          #CCA04B;
+    --warn-soft:     rgba(204, 160, 75, 0.15);
+    --warn-border:   rgba(204, 160, 75, 0.38);
 
-    --glass:         rgba(32, 32, 37, 0.72);
-    --glass-refract: rgba(28, 28, 33, 0.50);
-    --glass-thick:   rgba(28, 28, 32, 0.95);
-    --glass-rim:     rgba(255, 255, 255, 0.34);
-    --glass-rim-mid: rgba(255, 255, 255, 0.06);
-    --glass-rim-end: rgba(255, 255, 255, 0.18);
-    --glass-edge:    rgba(255, 255, 255, 0.12);
-    --glass-shadow:  0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
-    --glass-sheen:   0.14;
-    --specular:      rgba(255, 255, 255, 0.22);
+    --glass:         rgba(30, 34, 30, 0.74);
+    --glass-refract: rgba(26, 30, 26, 0.50);
+    --glass-thick:   rgba(28, 31, 28, 0.96);
+    --glass-rim:     rgba(230, 226, 214, 0.28);
+    --glass-rim-mid: rgba(230, 226, 214, 0.05);
+    --glass-rim-end: rgba(230, 226, 214, 0.15);
+    --glass-edge:    rgba(230, 226, 214, 0.11);
+    --glass-shadow:  0 8px 26px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.32);
+    --glass-sheen:   0.13;
+    --specular:      rgba(230, 226, 214, 0.18);
   }
 }
 
 :root[data-theme='dark'] {
-  --ground:        #111113;
-  --surface:       #18181B;
-  --surface-muted: #1E1E22;
-  --surface-hover: #232328;
+  --ground:        #151715;
+  --ground-deep:   #101210;
+  --surface:       #1C1F1C;
+  --surface-muted: #222622;
+  --surface-hover: #282D28;
 
-  --ink:           #F4F4F5;
-  --ink-2:         #A1A1AA;
-  --ink-3:         #71717A;
+  --ink:           #E6E2D6;
+  --ink-2:         #A4A79D;
+  --ink-3:         #7A7F76;
 
-  --line:          rgba(255, 255, 255, 0.10);
-  --line-strong:   rgba(255, 255, 255, 0.18);
-  --fill:          rgba(255, 255, 255, 0.08);
-  --fill-hover:    rgba(255, 255, 255, 0.13);
+  --line:          rgba(230, 226, 214, 0.10);
+  --line-strong:   rgba(230, 226, 214, 0.19);
+  --fill:          rgba(230, 226, 214, 0.07);
+  --fill-hover:    rgba(230, 226, 214, 0.12);
 
-  --accent:        #0A84FF;
-  --accent-hover:  #3399FF;
-  --accent-soft:   rgba(10, 132, 255, 0.16);
-  --accent-border: rgba(10, 132, 255, 0.45);
-  --on-accent:     #FFFFFF;
+  --accent:        #3F7A6A;
+  --accent-hover:  #4D8F7D;
+  --accent-soft:   rgba(63, 122, 106, 0.18);
+  --accent-border: rgba(94, 161, 142, 0.44);
+  --on-accent:     #F7F4EC;
 
-  --ok:            #3FB950;
-  --ok-soft:       rgba(63, 185, 80, 0.14);
-  --ok-border:     rgba(63, 185, 80, 0.38);
+  --ok:            #58A675;
+  --ok-soft:       rgba(88, 166, 117, 0.14);
+  --ok-border:     rgba(88, 166, 117, 0.38);
 
-  --err:           #F85149;
-  --err-soft:      rgba(248, 81, 73, 0.14);
-  --err-border:    rgba(248, 81, 73, 0.38);
+  --err:           #D96B5C;
+  --err-soft:      rgba(217, 107, 92, 0.14);
+  --err-border:    rgba(217, 107, 92, 0.38);
 
-  --warn:          #D29922;
-  --warn-soft:     rgba(210, 153, 34, 0.15);
-  --warn-border:   rgba(210, 153, 34, 0.38);
+  --warn:          #CCA04B;
+  --warn-soft:     rgba(204, 160, 75, 0.15);
+  --warn-border:   rgba(204, 160, 75, 0.38);
 
-  --glass:         rgba(32, 32, 37, 0.72);
-  --glass-refract: rgba(28, 28, 33, 0.50);
-  --glass-thick:   rgba(28, 28, 32, 0.95);
-  --glass-rim:     rgba(255, 255, 255, 0.34);
-  --glass-rim-mid: rgba(255, 255, 255, 0.06);
-  --glass-rim-end: rgba(255, 255, 255, 0.18);
-  --glass-edge:    rgba(255, 255, 255, 0.12);
-  --glass-shadow:  0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
-  --glass-sheen:   0.14;
-  --specular:      rgba(255, 255, 255, 0.22);
+  --glass:         rgba(30, 34, 30, 0.74);
+  --glass-refract: rgba(26, 30, 26, 0.50);
+  --glass-thick:   rgba(28, 31, 28, 0.96);
+  --glass-rim:     rgba(230, 226, 214, 0.28);
+  --glass-rim-mid: rgba(230, 226, 214, 0.05);
+  --glass-rim-end: rgba(230, 226, 214, 0.15);
+  --glass-edge:    rgba(230, 226, 214, 0.11);
+  --glass-shadow:  0 8px 26px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.32);
+  --glass-sheen:   0.13;
+  --specular:      rgba(230, 226, 214, 0.18);
 }
 
 /* --- Liquid Glass Primitive (Chrome Layer ONLY) ---------------------------- */
@@ -189,7 +195,7 @@
   }
 }
 
-/* Specular liquid sheen with pointer-responsive caustic rim */
+/* Pointer-responsive optical water-sheen across glass rim */
 .glass::after {
   content: '';
   position: absolute;
@@ -205,8 +211,8 @@
     ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, var(--glass-sheen)) 0%,
-      rgba(255, 255, 255, calc(var(--glass-sheen) * 0.18)) 38%,
+      rgba(255, 253, 247, var(--glass-sheen)) 0%,
+      rgba(255, 253, 247, calc(var(--glass-sheen) * 0.18)) 38%,
       transparent 66%
     );
 }

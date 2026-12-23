@@ -1,10 +1,10 @@
 # QuizLens
 
-开源、零依赖、纯浏览器离线运行的文字题库刷题工具。将 Word (`.docx`)、纯文本 (`.txt` / `.md`) 或直接粘贴的题目转为可点击的选择题与判断题，做完后集中查看自己的作答并与参考答案逐题对照。
+开源、离线运行的文字题库刷题工具。将 Word（`.doc` / `.docx`）、PDF（`.pdf`）、纯文本（`.txt` / `.md`）或直接粘贴的题目转为可点击的选择题与判断题，做完后集中查看自己的作答并与参考答案逐题对照。
 
 ## 功能概览
 
-- **多格式本地导入**：原生在浏览器端解析 `.docx` (OOXML)、`.txt`、`.md` 与导出的 `.json` 题库，或直接从 Word / WPS 复制题目粘贴导入。数据不上传任何服务器。
+- **多格式本地导入**：原生在浏览器端解析旧版 Word（`.doc`，含 OLE2 二进制 Word 97–2003、RTF 与 HTML/XML 变体）、新版 Word（`.docx`）、PDF（`.pdf`，内置离线 Mozilla `pdf.js` 及中文 CMap）、`.txt`、`.md` 与导出的 `.json` 题库，或直接复制题目粘贴导入。数据不上传任何服务器。
 - **选择题与判断题识别**：
   - 自动区分单选题、多选题与判断题。
   - 支持题干括号内答案（如 `（ C ）`、`(√)`）、独立「答案 / 解析」行、文末统一「参考答案」块（如 `1.A 2.C 3.对 4.错`）以及无答案纯题目。
@@ -17,8 +17,9 @@
   - 提供紧凑的「我的答题汇总」矩阵，便于直接对照纸质或 PDF 答案。
   - 题库含答案时自动判分；题库不含答案时支持逐题手动标记对/错，或随时粘贴标准答案一键批量核对。
   - 支持一键复制答题记录、导出 Markdown 对照文档、仅重练错题与标记题。
-- **界面设计**：
-  - 遵循 Apple Liquid Glass 的内容层 / 功能层分离原则：正文题面保持高对比度中性色与 1px 细线排版，避免背景干扰阅读；顶部导航栏、底部悬浮控制条与答题卡采用液态玻璃材质，在 Chromium 内核浏览器下通过 SVG `<feDisplacementMap>` 实现真实的边缘光学折射与随指针微动的镜面高光，同时提供 `prefers-reduced-transparency`、`prefers-reduced-motion` 与 `@supports` 降级回退。
+- **水墨护眼界面与液态玻璃控件**：
+  - 浅色模式采用熟宣纸底色与松烟浓墨高对比排版，深色模式采用端砚夜墨底色与月白文字，长时间刷题不易眼疲劳；单一松烟青强调色配合竹青/朱砂/赭石语义核对色。
+  - 遵循 Apple Liquid Glass 的内容层 / 功能层分离原则：正文题面保持平实清晰的 1px 细线排版，顶部导航栏、底部悬浮控制条与答题卡采用水墨琉璃液态玻璃材质，在 Chromium 内核浏览器下通过 SVG `<feDisplacementMap>` 实现真实的边缘光学折射与随指针微动的镜面高光，同时提供 `prefers-reduced-transparency`、`prefers-reduced-motion` 与 `@supports` 降级回退。
 
 ## 本地运行
 
@@ -82,7 +83,9 @@ quizlens/
 ├── src/
 │   ├── main.js                 # 主控制器、路由与快捷键
 │   ├── parser/
-│   │   ├── docxReader.js       # 零依赖纯 JS ZIP + OOXML (.docx) 解析器
+│   │   ├── docReader.js        # 纯 JS 旧版 Word (.doc) OLE2 / RTF / HTML 解析器
+│   │   ├── docxReader.js       # 纯 JS ZIP + OOXML (.docx) 解析器与导入路由
+│   │   ├── pdfReader.js        # 基于离线 pdf.js 的按行坐标 PDF 文本提取器
 │   │   └── questionParser.js   # 选择题/判断题、行内答案与文末答案表解析
 │   ├── state/
 │   │   ├── store.js            # 本地 localStorage 状态管理与核对统计
@@ -93,10 +96,12 @@ quizlens/
 │       ├── importView.js       # 导入、预览与本地题库管理视图
 │       ├── quizView.js         # 整卷/逐题作答视图与悬浮答题卡
 │       └── reviewView.js       # 答题汇总、逐题对照与错题导出视图
+├── vendor/pdfjs/               # 离线 Mozilla pdf.js (Apache-2.0) 及中文 CMap
 └── .github/workflows/pages.yml # GitHub Pages 自动部署工作流
 ```
 
 ## 致谢与许可
 
 - Liquid Glass 边缘折射算法与材质分层规范参考并改编自 [xenitV1/liquid-glass-skill](https://github.com/xenitV1/liquid-glass-skill)（MIT License）。
+- 离线 PDF 解析引擎采用 [Mozilla pdf.js](https://github.com/mozilla/pdf.js)（Apache-2.0 License）。
 - 本项目基于 [MIT License](./LICENSE) 开源。
