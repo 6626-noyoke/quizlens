@@ -2,9 +2,17 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>QuizLens — 水墨护眼离线题库练习</title>
   <meta name="description" content="导入 Word (.doc / .docx)、PDF (.pdf) 或纯文本题目，自动转为可点击的选择题与判断题，完成后清晰对照自己的答案。" />
+  <meta name="theme-color" content="#EAE6DC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151715" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="QuizLens" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/app.css" />
 </head>
@@ -20,7 +28,7 @@
             <path d="M6.2 8.2h7.6M6.2 11.8h4.8" stroke-linecap="round" />
           </svg>
         </span>
-        <span>QuizLens</span>
+        <span class="brand-name">QuizLens</span>
         <span class="brand-sub">水墨离线题库</span>
       </button>
 

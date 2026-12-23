@@ -106,11 +106,12 @@ export class QuizController {
   _renderFocusQuestion(q, idx, total, allQuestions) {
     const globalNum = allQuestions.indexOf(q) + 1;
     return `
-      <div class="question-list">
+      <div class="question-list" id="focus-swipe-area">
         ${this._renderQuestionBlock(q, globalNum)}
         <div class="focus-nav">
           <button type="button" class="btn btn-sm" data-focus-prev ${idx === 0 ? 'disabled' : ''}>${icons.chevronLeft}<span>上一题</span></button>
           <span class="kbd-hint tnum">第 ${idx + 1} / ${total} 题 · 快捷键：A-D 或 1-4 选择，← / → 切题，F 标记</span>
+          <span class="kbd-hint-mobile tnum">${idx + 1} / ${total} · 左右滑切题</span>
           <button type="button" class="btn btn-sm" data-focus-next ${idx >= total - 1 ? 'disabled' : ''}><span>下一题</span>${icons.chevronRight}</button>
         </div>
       </div>
@@ -246,6 +247,29 @@ export class QuizController {
     const nextBtn = container.querySelector('[data-focus-next]');
     if (prevBtn) prevBtn.addEventListener('click', () => this.store.setCurrentIndex(this.store.state.currentIndex - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => this.store.setCurrentIndex(this.store.state.currentIndex + 1));
+
+    // Touch swipe left/right in Focus Mode for mobile navigation
+    const swipeArea = container.querySelector('#focus-swipe-area');
+    if (swipeArea) {
+      let startX = 0;
+      let startY = 0;
+      swipeArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      swipeArea.addEventListener('touchend', (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          const total = this.store.getFilteredQuizQuestions().length;
+          const cur = this.store.state.currentIndex;
+          if (dx < 0 && cur < total - 1) this.store.setCurrentIndex(cur + 1);
+          else if (dx > 0 && cur > 0) this.store.setCurrentIndex(cur - 1);
+        }
+      }, { passive: true });
+    }
 
     const toggleSheet = container.querySelector('[data-toggle-sheet]');
     if (toggleSheet) {

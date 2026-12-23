@@ -1,0 +1,31 @@
+{
+  "name": "QuizLens — 水墨护眼离线题库练习",
+  "short_name": "QuizLens",
+  "description": "导入 Word (.doc/.docx)、PDF 或纯文本题目，离线刷选择题与判断题并核对答案。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EAE6DC",
+  "theme_color": "#EAE6DC",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

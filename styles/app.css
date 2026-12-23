@@ -19,6 +19,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background: linear-gradient(180deg, var(--ground) 0%, var(--ground-deep) 100%);
   background-attachment: fixed;
   color: var(--ink);
@@ -27,6 +28,13 @@ body {
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
@@ -74,13 +82,14 @@ body {
   position: sticky;
   top: 0;
   z-index: 80;
-  height: var(--toolbar-h);
+  padding-top: env(safe-area-inset-top, 0px);
+  height: calc(var(--toolbar-h) + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid var(--glass-edge);
 }
 
 .lg-toolbar-inner {
   max-width: 1120px;
-  height: 100%;
+  height: var(--toolbar-h);
   margin: 0 auto;
   padding: 0 20px;
   display: grid;
@@ -133,7 +142,7 @@ body {
 /* Subtle dissolve edge directly under the sticky glass bar */
 .scroll-edge {
   position: sticky;
-  top: var(--toolbar-h);
+  top: calc(var(--toolbar-h) + env(safe-area-inset-top, 0px));
   z-index: 70;
   height: 18px;
   margin-bottom: -18px;
@@ -325,7 +334,7 @@ body {
 .workspace {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 28px 20px 124px;
+  padding: 28px 20px calc(124px + env(safe-area-inset-bottom, 0px));
 }
 
 .page-header {
@@ -873,13 +882,19 @@ body {
   color: var(--ink-3);
 }
 
+.kbd-hint-mobile {
+  display: none;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
 /* ============================================================================
    Floating Bottom Liquid Glass Dock & Answer Sheet Popover
    ========================================================================== */
 .lg-dock-wrap {
   position: fixed;
   left: 50%;
-  bottom: 18px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 85;
   width: max-content;
@@ -930,7 +945,7 @@ body {
 .sheet-popover {
   position: fixed;
   left: 50%;
-  bottom: 76px;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 88;
   width: min(480px, calc(100vw - 24px));
@@ -1266,5 +1281,78 @@ body {
   }
   .dock-track {
     display: none;
+  }
+  .text-input,
+  .raw-textarea,
+  .type-select {
+    font-size: 16px;
+  }
+  .option-btn {
+    min-height: 48px;
+    padding: 12px 14px;
+  }
+  .kbd-hint {
+    display: none;
+  }
+  .kbd-hint-mobile {
+    display: inline;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-name {
+    display: none;
+  }
+  .lg-toolbar-inner {
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .page-header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .page-title {
+    font-size: 20px;
+  }
+  .quiz-subbar {
+    margin-bottom: 12px;
+  }
+  .segmented button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .sheet-section {
+    padding: 16px 14px;
+  }
+  .dropzone {
+    padding: 16px 14px;
+  }
+  .preview-item {
+    grid-template-columns: 28px 1fr;
+    gap: 8px 10px;
+  }
+  .preview-controls {
+    grid-column: 2;
+    flex-wrap: wrap;
+  }
+  .focus-nav {
+    padding: 12px 14px;
+  }
+  .selfcheck-controls {
+    margin-left: 0;
+  }
+  .answer-matrix {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+  .lg-dock {
+    padding: 5px 7px 5px 12px;
+    gap: 6px;
+  }
+  .toast {
+    left: 14px;
+    right: 14px;
+    top: calc(var(--toolbar-h) + env(safe-area-inset-top, 0px) + 10px);
+    text-align: center;
   }
 }

@@ -46,6 +46,11 @@ function applyTheme(theme) {
     themeBtn.setAttribute('aria-label', isDark ? '切换为浅色主题' : '切换为深色主题');
     themeBtn.setAttribute('title', isDark ? '切换为浅色主题' : '切换为深色主题');
   }
+  const metaTheme = document.querySelector('meta[name="theme-color"]:not([media])') ||
+    document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', isDark ? '#151715' : '#EAE6DC');
+  }
 }
 
 function updateTopNav() {
@@ -180,3 +185,9 @@ window.addEventListener('resize', () => {
 store.subscribe(renderApp);
 renderApp();
 initLiquidGlass();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}

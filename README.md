@@ -35,6 +35,12 @@ npx serve .
 
 打开浏览器访问 `http://localhost:8080` 即可使用。
 
+## 手机端与离线应用（PWA）
+
+- 支持在 iOS Safari 与 Android Chrome / Edge 中直接访问 GitHub Pages 在线地址使用，无需安装。
+- 已内置 `manifest.webmanifest`、桌面图标与离线缓存 Service Worker：在手机浏览器菜单中选择「添加到主屏幕」，即可全屏运行并支持断网继续刷题。
+- 手机竖屏已适配安全区避让、防输入框自动缩放、触控 48px 选项与逐题模式左右滑动切题。
+
 ## 支持的题目文本格式示例
 
 ```text
