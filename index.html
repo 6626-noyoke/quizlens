@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizLens — 本地文字题库刷题与答案对照</title>
+  <meta name="description" content="导入 Word (.docx) 或纯文本题目，自动转为可点击的选择题与判断题，完成后清晰对照自己的答案。" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">跳至正文</a>
+
+  <header class="lg-toolbar glass glass-text" data-refract="0.85" data-refract-bezel="12" data-refract-blur="10">
+    <div class="lg-toolbar-inner">
+      <button type="button" id="brand-home" class="brand" aria-label="返回 QuizLens 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <rect x="2.5" y="3.5" width="15" height="13" rx="4" />
+            <path d="M6.2 8.2h7.6M6.2 11.8h4.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>QuizLens</span>
+        <span class="brand-sub">离线题库练习</span>
+      </button>
+
+      <nav id="nav-segmented" class="segmented" role="tablist" aria-label="主流程导航">
+        <span class="segmented-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" data-nav="import" aria-selected="true">导入题目</button>
+        <button type="button" role="tab" data-nav="quiz" aria-selected="false" disabled>开始作答</button>
+        <button type="button" role="tab" data-nav="review" aria-selected="false" disabled>核对答案</button>
+      </nav>
+
+      <div class="toolbar-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"></button>
+      </div>
+    </div>
+  </header>
+  <div class="scroll-edge" aria-hidden="true"></div>
+
+  <main id="app-main" class="workspace" tabindex="-1"></main>
+
+  <div id="toast" class="toast glass glass-text" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

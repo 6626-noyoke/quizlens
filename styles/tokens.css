@@ -1,0 +1,267 @@
+/* ============================================================================
+   QuizLens Design Tokens
+   Combines Apple Liquid Glass (functional chrome layer with real rim refraction)
+   with high-contrast neutral editorial discipline on the content layer.
+   Tokens informed by xenitV1/liquid-glass-skill (MIT License).
+   ========================================================================== */
+
+:root {
+  /* --- Neutral architectural palette (Content Layer) ----------------------- */
+  --ground:        #F3F3F5;
+  --surface:       #FFFFFF;
+  --surface-muted: #FAFAFB;
+  --surface-hover: #F5F5F7;
+
+  /* --- High-contrast ink levels -------------------------------------------- */
+  --ink:           #111113;
+  --ink-2:         #52525B;
+  --ink-3:         #71717A;
+
+  /* --- Crisp 1px hairlines ------------------------------------------------- */
+  --line:          #E4E4E7;
+  --line-strong:   #D4D4D8;
+  --fill:          rgba(17, 17, 19, 0.06);
+  --fill-hover:    rgba(17, 17, 19, 0.10);
+
+  /* --- Single restrained accent (rationed: one emphasized element per bar) - */
+  --accent:        #0071E3;
+  --accent-hover:  #005BB5;
+  --accent-soft:   rgba(0, 113, 227, 0.09);
+  --accent-border: rgba(0, 113, 227, 0.34);
+  --on-accent:     #FFFFFF;
+
+  /* --- Semantic verification colors (only for answer checking) ------------- */
+  --ok:            #1A7F37;
+  --ok-soft:       rgba(26, 127, 55, 0.09);
+  --ok-border:     rgba(26, 127, 55, 0.32);
+
+  --err:           #CF222E;
+  --err-soft:      rgba(207, 34, 46, 0.08);
+  --err-border:    rgba(207, 34, 46, 0.30);
+
+  --warn:          #9A6700;
+  --warn-soft:     rgba(154, 103, 0, 0.10);
+  --warn-border:   rgba(154, 103, 0, 0.30);
+
+  /* --- Apple Liquid Glass (Functional Chrome Layer ONLY) ------------------- */
+  --glass:         rgba(252, 252, 254, 0.72);
+  --glass-refract: rgba(252, 252, 254, 0.46);
+  --glass-thick:   rgba(252, 252, 254, 0.94);
+  --glass-blur:    saturate(175%) blur(24px);
+  --glass-rim:     rgba(255, 255, 255, 0.92);
+  --glass-rim-mid: rgba(255, 255, 255, 0.22);
+  --glass-rim-end: rgba(255, 255, 255, 0.62);
+  --glass-edge:    rgba(17, 17, 19, 0.09);
+  --glass-shadow:  0 6px 22px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --glass-sheen:   0.38;
+  --specular:      rgba(255, 255, 255, 0.68);
+
+  /* --- Geometry ------------------------------------------------------------ */
+  --r-dock:        999px;
+  --r-panel:       14px;
+  --r-ctrl:        9px;
+  --r-sm:          6px;
+
+  /* --- Typography ---------------------------------------------------------- */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
+          'Segoe UI Variable Text', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* --- Restrained physical motion ------------------------------------------ */
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid:   cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast:      120ms;
+  --dur-normal:    200ms;
+
+  --toolbar-h:     56px;
+  --max-w:         860px;
+}
+
+/* --- Dark theme: base + elevated charcoal (never pure black) --------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ground:        #111113;
+    --surface:       #18181B;
+    --surface-muted: #1E1E22;
+    --surface-hover: #232328;
+
+    --ink:           #F4F4F5;
+    --ink-2:         #A1A1AA;
+    --ink-3:         #71717A;
+
+    --line:          rgba(255, 255, 255, 0.10);
+    --line-strong:   rgba(255, 255, 255, 0.18);
+    --fill:          rgba(255, 255, 255, 0.08);
+    --fill-hover:    rgba(255, 255, 255, 0.13);
+
+    --accent:        #0A84FF;
+    --accent-hover:  #3399FF;
+    --accent-soft:   rgba(10, 132, 255, 0.16);
+    --accent-border: rgba(10, 132, 255, 0.45);
+    --on-accent:     #FFFFFF;
+
+    --ok:            #3FB950;
+    --ok-soft:       rgba(63, 185, 80, 0.14);
+    --ok-border:     rgba(63, 185, 80, 0.38);
+
+    --err:           #F85149;
+    --err-soft:      rgba(248, 81, 73, 0.14);
+    --err-border:    rgba(248, 81, 73, 0.38);
+
+    --warn:          #D29922;
+    --warn-soft:     rgba(210, 153, 34, 0.15);
+    --warn-border:   rgba(210, 153, 34, 0.38);
+
+    --glass:         rgba(32, 32, 37, 0.72);
+    --glass-refract: rgba(28, 28, 33, 0.50);
+    --glass-thick:   rgba(28, 28, 32, 0.95);
+    --glass-rim:     rgba(255, 255, 255, 0.34);
+    --glass-rim-mid: rgba(255, 255, 255, 0.06);
+    --glass-rim-end: rgba(255, 255, 255, 0.18);
+    --glass-edge:    rgba(255, 255, 255, 0.12);
+    --glass-shadow:  0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+    --glass-sheen:   0.14;
+    --specular:      rgba(255, 255, 255, 0.22);
+  }
+}
+
+:root[data-theme='dark'] {
+  --ground:        #111113;
+  --surface:       #18181B;
+  --surface-muted: #1E1E22;
+  --surface-hover: #232328;
+
+  --ink:           #F4F4F5;
+  --ink-2:         #A1A1AA;
+  --ink-3:         #71717A;
+
+  --line:          rgba(255, 255, 255, 0.10);
+  --line-strong:   rgba(255, 255, 255, 0.18);
+  --fill:          rgba(255, 255, 255, 0.08);
+  --fill-hover:    rgba(255, 255, 255, 0.13);
+
+  --accent:        #0A84FF;
+  --accent-hover:  #3399FF;
+  --accent-soft:   rgba(10, 132, 255, 0.16);
+  --accent-border: rgba(10, 132, 255, 0.45);
+  --on-accent:     #FFFFFF;
+
+  --ok:            #3FB950;
+  --ok-soft:       rgba(63, 185, 80, 0.14);
+  --ok-border:     rgba(63, 185, 80, 0.38);
+
+  --err:           #F85149;
+  --err-soft:      rgba(248, 81, 73, 0.14);
+  --err-border:    rgba(248, 81, 73, 0.38);
+
+  --warn:          #D29922;
+  --warn-soft:     rgba(210, 153, 34, 0.15);
+  --warn-border:   rgba(210, 153, 34, 0.38);
+
+  --glass:         rgba(32, 32, 37, 0.72);
+  --glass-refract: rgba(28, 28, 33, 0.50);
+  --glass-thick:   rgba(28, 28, 32, 0.95);
+  --glass-rim:     rgba(255, 255, 255, 0.34);
+  --glass-rim-mid: rgba(255, 255, 255, 0.06);
+  --glass-rim-end: rgba(255, 255, 255, 0.18);
+  --glass-edge:    rgba(255, 255, 255, 0.12);
+  --glass-shadow:  0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --glass-sheen:   0.14;
+  --specular:      rgba(255, 255, 255, 0.22);
+}
+
+/* --- Liquid Glass Primitive (Chrome Layer ONLY) ---------------------------- */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 0.5px 0 var(--glass-rim),
+    inset 0 0 0 0.5px var(--glass-rim-mid),
+    var(--glass-shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: var(--glass-thick);
+  }
+}
+
+/* Specular liquid sheen with pointer-responsive caustic rim */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      220px 90px at var(--mx, 28%) var(--my, 0%),
+      var(--specular) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, var(--glass-sheen)) 0%,
+      rgba(255, 255, 255, calc(var(--glass-sheen) * 0.18)) 38%,
+      transparent 66%
+    );
+}
+
+/* Uneven 1px beveled refraction rim */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--glass-rim) 0%,
+    var(--glass-rim-mid) 46%,
+    var(--glass-rim-end) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.glass.is-refracting {
+  background-color: var(--glass-refract);
+}
+
+.glass.glass-text.is-refracting {
+  background-color: var(--glass);
+}
+
+/* --- Accessibility fallbacks ----------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--glass-thick);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass::after,
+  .scroll-edge {
+    display: none;
+  }
+  .glass.is-refracting {
+    background-color: var(--glass-thick);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
